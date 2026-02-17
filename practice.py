@@ -48,26 +48,33 @@ print(f"min: {minimum}, max: {maximum}")"""
 #print(f"BMI:{calculate_bmi(70, 1.75):.2f}")
 
 
-def add(a,b):
+def add(a, b):
     return a + b
-def subtract(a,b):
+
+def subtract(a, b):
     return a - b
-def multiply(a,b):
+
+def multiply(a, b):
     return a * b
-def divide(a,b):
+
+def divide(a, b):
     if b != 0:
         return a / b
     else:
         return "Undefined"
-def power(a,b):
+
+def power(a, b):
     return a ** b
-def modulus(a,b):
+
+def modulus(a, b):
     return a % b
-def floor_division(a,b):
+
+def floor_division(a, b):
     if b != 0:
         return a // b
     else:
         return "Undefined"
+
 def get_user_input():
     num1 = float(input("Enter first number: "))
     num2 = float(input("Enter second number: "))
@@ -76,6 +83,7 @@ def get_user_input():
 def calculator():
     num1, num2 = get_user_input()
     operation = input("Enter operation (+, -, *, /, **, %, //): ")
+
     if operation == "+":
         result = add(num1, num2)
     elif operation == "-":
@@ -92,8 +100,16 @@ def calculator():
         result = floor_division(num1, num2)
     else:
         result = "Invalid operation"
-print(f"Result: {calculator()}")
 
+    return result
+
+# Run calculator multiple times using a for loop
+times = int(input("How many calculations do you want to perform? "))
+
+for i in range(times):
+    print(f"\nCalculation {i + 1}")
+    result = calculator()
+    print("Result:", result)
 
 
 """class Calculator:
